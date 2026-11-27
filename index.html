@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 2 - Thẻ Sản Phẩm (Product Card)</title>
+    <style>
+        :root {
+            --bg-color: #fdf6f9;
+            --card-bg: #ffffff;
+            --primary-color: #7b5293;
+            --primary-hover: #653f7c;
+            --accent-color: #f2e6f7;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --price-color: #b83280;
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Khung chứa các thẻ sản phẩm dạng lưới Flexbox */
+        .products-wrapper {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+        }
+
+        /* Giao diện từng Thẻ Sản phẩm (Product Card) */
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            width: 280px;
+            box-shadow: 0 4px 15px rgba(123, 82, 147, 0.08);
+            overflow: hidden;
+            border: 1px solid #f0e6f5;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hiệu ứng nổi lên khi rê chuột vào Card */
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 25px rgba(123, 82, 147, 0.15);
+        }
+
+        /* Khung chứa hình ảnh sản phẩm */
+        .product-image {
+            width: 100%;
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        /* Nhãn giảm giá (Badge) */
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 4px;
+            z-index: 2;
+        }
+
+        /* Phần nội dung chi tiết trong Card */
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0 0 10px 0;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0 0 15px 0;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        /* Giá tiền và nút bấm */
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--price-color);
+        }
+
+        .btn-buy {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="products-wrapper">
+        <!-- Sản phẩm 1 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="badge">Hot</span>
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500" alt="Bàn phím cơ Pastel">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Phụ kiện công nghệ</span>
+                <h3 class="product-title">Bàn phím cơ Pastel Wireless</h3>
+                <p class="product-desc">Thiết kế nhỏ gọn, âm thanh gõ êm ái, kết nối không dây độ trễ thấp.</p>
+                <div class="product-footer">
+                    <span class="product-price">1.250.000đ</span>
+                    <a href="#" class="btn-buy">Mua ngay</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sản phẩm 2 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="badge">Mới</span>
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Tai nghe chống ồn">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Thiết bị học tập</span>
+                <h3 class="product-title">Tai nghe chống ồn Studio</h3>
+                <p class="product-desc">Đệm tai êm ái, lọc tạp âm tối ưu, thời lượng pin sử dụng lên đến 30 giờ.</p>
+                <div class="product-footer">
+                    <span class="product-price">890.000đ</span>
+                    <a href="#" class="btn-buy">Mua ngay</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sản phẩm 3 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="badge">Sale</span>
+                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500" alt="Đèn bàn LED">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Tiện ích bàn làm việc</span>
+                <h3 class="product-title">Đèn bàn LED chống cận</h3>
+                <p class="product-desc">Điều chỉnh độ sáng linh hoạt, bảo vệ thị lực khi học tập và làm việc ban đêm.</p>
+                <div class="product-footer">
+                    <span class="product-price">450.000đ</span>
+                    <a href="#" class="btn-buy">Mua ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
